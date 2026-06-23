@@ -117,7 +117,6 @@ export interface TopicItem {
 
 export interface NewsletterData {
   editionBadge: string;
-  heroBackground: string;
   heroTagline: string;
   heroTaglineBadge?: string;
   heroDescription: string;

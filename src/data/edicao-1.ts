@@ -1,6 +1,5 @@
 import { Rocket, Newspaper, Handshake } from "lucide-react";
 import type { NewsletterData } from "@/newsletter/types";
-import heroBg from "@/assets/hero-bg.jpg";
 import cofcoAudio from "@/assets/audio_cofco.mp4";
 import bbzImg from "@/assets/bbz.jpeg";
 import estrellaImg from "@/assets/estrella_galicia.jpg";
@@ -12,7 +11,6 @@ import cofcoImg2 from "@/assets/cofco 2.jpeg";
 
 export const edicao1: NewsletterData = {
   editionBadge: "Edição #01 — 21.MAI.2026",
-  heroBackground: heroBg,
   heroTagline: "A newsletter semanal de quem está construindo o futuro da automação",
   heroTaglineBadge: "(BETA)",
   heroDescription:

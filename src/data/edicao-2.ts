@@ -1,6 +1,5 @@
 import { Rocket, Newspaper, Handshake } from "lucide-react";
 import type { NewsletterData } from "@/newsletter/types";
-import heroBg from "@/assets/hero-bg.jpg";
 import visita1Img from "@/assets/visita 1.jpg";
 import visita2Img from "@/assets/visita 2.jpeg";
 import depoimentoImg from "@/assets/depoimento .png";
@@ -12,7 +11,6 @@ import novatosImg from "@/assets/novatos.png";
 
 export const edicao2: NewsletterData = {
   editionBadge: "Edição #02 — 23.JUN.2026",
-  heroBackground: heroBg,
   heroTagline: "A newsletter mensal de quem está construindo o futuro da automação",
   heroDescription:
     "Os bastidores ficaram parados por algumas semanas. Mas a Roboteasy, não.\nEnquanto a rotina seguia o seu ritmo, muita coisa estava sendo construída por aqui: entregas, conquistas, movimentos que mereciam estar no palco e não só nos bastidores. Chegou a hora de trazer tudo isso à luz.\nEssa edição reúne o que ficou acontecendo enquanto vocês estavam ocupados fazendo acontecer.",
