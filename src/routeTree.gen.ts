@@ -9,8 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as Edicao2RouteImport } from './routes/edicao-2'
 import { Route as IndexRouteImport } from './routes/index'
 
+const Edicao2Route = Edicao2RouteImport.update({
+  id: '/edicao-2',
+  path: '/edicao-2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +25,39 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/edicao-2': typeof Edicao2Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/edicao-2': typeof Edicao2Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/edicao-2': typeof Edicao2Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/edicao-2'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/edicao-2'
+  id: '__root__' | '/' | '/edicao-2'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  Edicao2Route: typeof Edicao2Route
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/edicao-2': {
+      id: '/edicao-2'
+      path: '/edicao-2'
+      fullPath: '/edicao-2'
+      preLoaderRoute: typeof Edicao2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  Edicao2Route: Edicao2Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
