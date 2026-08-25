@@ -1,13 +1,15 @@
-import { ArrowUpRight, MapPin, MessageCircleHeart, Users } from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircleHeart, Quote, Users } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
-import type { FeaturedVisitData, VisitCardData } from "../types";
+import type { FeaturedVisitData, GalleryBlockData, TestimonialData, VisitCardData } from "../types";
 
 interface Props {
   featuredVisit?: FeaturedVisitData;
   visitCards: VisitCardData[];
+  testimonials?: TestimonialData[];
+  galleryBlocks?: GalleryBlockData[];
 }
 
-export function VisitasSection({ featuredVisit, visitCards }: Props) {
+export function VisitasSection({ featuredVisit, visitCards, testimonials, galleryBlocks }: Props) {
   const regularCards = visitCards.filter((v) => !v.url);
   const highlightCards = visitCards.filter((v) => !!v.url);
 
@@ -15,6 +17,51 @@ export function VisitasSection({ featuredVisit, visitCards }: Props) {
     <section id="visitas" className="mx-auto max-w-6xl px-5 py-8">
       <SectionHeader kicker="VISITAS EM CLIENTES" title="De Olho no Cliente" icon={Users} />
       <div className="mt-8 flex flex-col gap-6">
+        {testimonials && testimonials.length > 0 && (
+          <div className="grid gap-6 md:grid-cols-2">
+            {testimonials.map((t) => (
+              <article
+                key={t.authorName}
+                className="group relative overflow-hidden rounded-2xl glass border-l-4 border-l-accent transition hover:translate-y-[-2px] hover:shadow-card flex flex-col"
+              >
+                <Quote className="pointer-events-none absolute -top-3 right-4 h-20 w-20 text-accent/10" strokeWidth={1} />
+
+                <div className="relative p-7 flex flex-col gap-4">
+                  <div className="flex flex-wrap gap-2">
+                    {t.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center rounded-full bg-accent/15 border border-accent/30 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-accent"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <p className="font-display text-lg italic text-foreground leading-relaxed md:text-xl">
+                    “{t.quote}”
+                  </p>
+
+                  <div className="flex items-center gap-3">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/15 border border-accent/30 font-display font-semibold text-accent">
+                      {t.authorName.charAt(0)}
+                    </div>
+                    <div>
+                      <div className="font-display text-sm font-semibold">{t.authorName}</div>
+                      <div className="text-xs text-muted-foreground">{t.authorRole}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="relative mt-auto border-t border-border/40 bg-card/30 px-7 py-4">
+                  <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+                    {t.closing}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
         {featuredVisit && (
           <article className="group glass rounded-2xl overflow-hidden transition hover:translate-y-[-2px] hover:shadow-card">
             <div className="grid md:grid-cols-[3fr_2fr]">
@@ -45,8 +92,8 @@ export function VisitasSection({ featuredVisit, visitCards }: Props) {
                 }`}
               >
                 {featuredVisit.images.map((img, i) => (
-                  <div key={i} className="overflow-hidden">
-                    <img src={img.src} alt={img.alt} className="h-full w-full object-cover" />
+                  <div key={i} className="overflow-hidden bg-card/40">
+                    <img src={img.src} alt={img.alt} className="h-full w-full object-contain" />
                   </div>
                 ))}
               </div>
@@ -61,11 +108,11 @@ export function VisitasSection({ featuredVisit, visitCards }: Props) {
                 key={v.name}
                 className="group glass rounded-2xl overflow-hidden transition hover:translate-y-[-2px] hover:shadow-card flex flex-col"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden bg-card/40">
                   <img
                     src={v.image}
                     alt={v.name}
-                    className="h-full w-full object-cover transition group-hover:scale-105"
+                    className="h-full w-full object-contain transition group-hover:scale-105"
                   />
                 </div>
                 <div className="p-6 flex flex-col flex-1">
@@ -125,6 +172,37 @@ export function VisitasSection({ featuredVisit, visitCards }: Props) {
               </div>
             </div>
           </a>
+        ))}
+
+        {galleryBlocks && galleryBlocks.map((block) => (
+          <article key={block.title} className="glass rounded-2xl overflow-hidden">
+            <div className="p-8 flex flex-col gap-3">
+              {block.kicker && (
+                <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                  {block.kicker}
+                </span>
+              )}
+              <h3 className="font-display text-2xl font-semibold">{block.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line md:text-base">
+                {block.description}
+              </p>
+            </div>
+            <div
+              className={`grid gap-1 ${
+                block.images.length >= 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2"
+              }`}
+            >
+              {block.images.map((img, i) => (
+                <div
+                  key={i}
+                  className="overflow-hidden bg-card/40"
+                  style={{ aspectRatio: (block.imageAspect ?? "4/3").replace("/", " / ") }}
+                >
+                  <img src={img.src} alt={img.alt} className="h-full w-full object-contain" />
+                </div>
+              ))}
+            </div>
+          </article>
         ))}
       </div>
     </section>

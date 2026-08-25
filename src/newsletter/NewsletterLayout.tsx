@@ -4,6 +4,7 @@ import { HeroSection } from "./components/HeroSection";
 import { VisitasSection } from "./components/VisitasSection";
 import { MidiaSection } from "./components/MidiaSection";
 import { EntregasSection } from "./components/EntregasSection";
+import { ProjetosIniciadosSection } from "./components/ProjetosIniciadosSection";
 import { ClientesSection } from "./components/ClientesSection";
 import { MuralSection } from "./components/MuralSection";
 import { TopicsTicker } from "./components/TopicsTicker";
@@ -37,18 +38,35 @@ export function NewsletterLayout({ data }: Props) {
         stats={data.heroStats}
         marqueeItems={data.marqueeItems}
       />
-      <VisitasSection featuredVisit={data.featuredVisit} visitCards={data.visitCards} />
+      <VisitasSection
+        featuredVisit={data.featuredVisit}
+        visitCards={data.visitCards}
+        testimonials={data.testimonials}
+        galleryBlocks={data.galleryBlocks}
+      />
       <MidiaSection
         featuredArticle={data.featuredArticle}
         pressArticles={data.pressArticles}
         mediaStats={data.mediaStats}
       />
       <EntregasSection deliveries={data.deliveries} introText={data.deliveriesIntro} closingText={data.deliveriesClosing} />
-      {data.newClients && data.newClients.length > 0 && <NovosClientesSection clients={data.newClients} closingText={data.newClientsClosing} />}
+      {data.projetosIniciados && data.projetosIniciados.length > 0 && (
+        <ProjetosIniciadosSection projetos={data.projetosIniciados} introText={data.projetosIniciadosIntro} />
+      )}
+      {data.newClients && data.newClients.length > 0 && (
+        <NovosClientesSection
+          clients={data.newClients}
+          closingText={data.newClientsClosing}
+          renewals={data.renewals}
+          renewalsClosing={data.renewalsClosing}
+        />
+      )}
       {data.partners && data.partners.length > 0 && <ParceriasSection partners={data.partners} introText={data.partnersIntro} closingText={data.partnersClosing} />}
       {data.mural && <MuralSection mural={data.mural} />}
       {data.valuesItems && data.valuesItems.length > 0 && <TopicsTicker topics={data.valuesItems} />}
-      {data.bemVindos && <BemVindosSection text={data.bemVindos} image={data.bemVindosImage} />}
+      {data.bemVindos && (
+        <BemVindosSection text={data.bemVindos} image={data.bemVindosImage} images={data.bemVindosImages} />
+      )}
       {data.campanhas && <CampanhasSection campanhas={data.campanhas} />}
       {data.eventos && data.eventos.length > 0 && <EventoSection eventos={data.eventos} />}
       {data.newClient && <ClientesSection newClient={data.newClient} />}

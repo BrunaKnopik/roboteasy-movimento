@@ -3,7 +3,7 @@ import type { HeroStat } from "../types";
 
 interface Props {
   editionBadge: string;
-  background: string;
+  background?: string;
   tagline: string;
   taglineBadge?: string;
   description: string;
@@ -22,13 +22,15 @@ export function HeroSection({
 }: Props) {
   return (
     <section className="relative">
-      <img
-        src={background}
-        alt=""
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
-        width={1920}
-        height={1080}
-      />
+      {background && (
+        <img
+          src={background}
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+          width={1920}
+          height={1080}
+        />
+      )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background" />
       <div className="relative mx-auto max-w-6xl px-5 pt-8 pb-8 md:pt-12 md:pb-10">
         <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-mono uppercase tracking-widest text-accent">

@@ -9,12 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as Edicao2RouteImport } from './routes/edicao-2'
+import { Route as Edicao3RouteImport } from './routes/edicao-3'
 import { Route as IndexRouteImport } from './routes/index'
 
-const Edicao2Route = Edicao2RouteImport.update({
-  id: '/edicao-2',
-  path: '/edicao-2',
+const Edicao3Route = Edicao3RouteImport.update({
+  id: '/edicao-3',
+  path: '/edicao-3',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,37 +25,37 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/edicao-2': typeof Edicao2Route
+  '/edicao-3': typeof Edicao3Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/edicao-2': typeof Edicao2Route
+  '/edicao-3': typeof Edicao3Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/edicao-2': typeof Edicao2Route
+  '/edicao-3': typeof Edicao3Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/edicao-2'
+  fullPaths: '/' | '/edicao-3'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/edicao-2'
-  id: '__root__' | '/' | '/edicao-2'
+  to: '/' | '/edicao-3'
+  id: '__root__' | '/' | '/edicao-3'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  Edicao2Route: typeof Edicao2Route
+  Edicao3Route: typeof Edicao3Route
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/edicao-2': {
-      id: '/edicao-2'
-      path: '/edicao-2'
-      fullPath: '/edicao-2'
-      preLoaderRoute: typeof Edicao2RouteImport
+    '/edicao-3': {
+      id: '/edicao-3'
+      path: '/edicao-3'
+      fullPath: '/edicao-3'
+      preLoaderRoute: typeof Edicao3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,7 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  Edicao2Route: Edicao2Route,
+  Edicao3Route: Edicao3Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

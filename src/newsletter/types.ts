@@ -11,6 +11,11 @@ export interface FeaturedVisitImage {
   alt: string;
 }
 
+export interface NovatoData {
+  src: string;
+  name: string;
+}
+
 export interface FeaturedVisitData {
   subtitle: string;
   name: string;
@@ -30,6 +35,22 @@ export interface VisitCardData {
   urlLabel?: string;
 }
 
+export interface TestimonialData {
+  tags: string[];
+  quote: string;
+  authorName: string;
+  authorRole: string;
+  closing: string;
+}
+
+export interface GalleryBlockData {
+  kicker?: string;
+  title: string;
+  description: string;
+  images: FeaturedVisitImage[];
+  imageAspect?: "4/3" | "3/2" | "16/9" | "1/1";
+}
+
 export interface FeaturedArticleData {
   image?: string;
   videoUrl?: string;
@@ -45,12 +66,21 @@ export interface PressArticleData {
   title: string;
   date: string;
   url?: string;
+  mentions?: string[];
+  image?: string;
 }
 
 export interface DeliveryData {
   client: string;
-  gp: string;
+  gp?: string;
   scope: string;
+  month?: string;
+  status?: "go-live" | "encerramento";
+}
+
+export interface ProjectStartedData {
+  client: string;
+  project: string;
 }
 
 export interface NewClientData {
@@ -69,9 +99,9 @@ export interface PartnerData {
 
 export interface NewClientEntryData {
   name: string;
-  segment: string;
-  date: string;
-  responsible: string;
+  segment?: string;
+  date?: string;
+  responsible?: string;
 }
 
 export interface MuralItemData {
@@ -79,6 +109,8 @@ export interface MuralItemData {
   title: string;
   description: string;
   image?: string;
+  images?: string[];
+  videoUrl?: string;
   url?: string;
   urlLabel?: string;
 }
@@ -92,7 +124,7 @@ export interface EventoData {
   emoji: string;
   title: string;
   details: string;
-  description: string;
+  description?: string;
   url?: string;
   urlLabel?: string;
 }
@@ -101,12 +133,13 @@ export interface CampaignData {
   emoji: string;
   title: string;
   description: string;
+  image?: string;
   url?: string;
   urlLabel?: string;
 }
 
 export interface CampanhasData {
-  intro: string;
+  intro?: string;
   campaigns: CampaignData[];
 }
 
@@ -117,6 +150,7 @@ export interface TopicItem {
 
 export interface NewsletterData {
   editionBadge: string;
+  heroBackground?: string;
   heroTagline: string;
   heroTaglineBadge?: string;
   heroDescription: string;
@@ -128,20 +162,27 @@ export interface NewsletterData {
   eventos?: EventoData[];
   featuredVisit?: FeaturedVisitData;
   visitCards: VisitCardData[];
-  featuredArticle: FeaturedArticleData;
+  testimonials?: TestimonialData[];
+  galleryBlocks?: GalleryBlockData[];
+  featuredArticle?: FeaturedArticleData;
   pressArticles: PressArticleData[];
   mediaStats: Array<{ v: string; l: string }>;
   deliveries: DeliveryData[];
   deliveriesIntro?: string;
   deliveriesClosing?: string;
+  projetosIniciados?: ProjectStartedData[];
+  projetosIniciadosIntro?: string;
   newClient?: NewClientData;
   newClients?: NewClientEntryData[];
   newClientsClosing?: string;
+  renewals?: string[];
+  renewalsClosing?: string;
   partners?: PartnerData[];
   partnersIntro?: string;
   partnersClosing?: string;
   mural?: MuralData;
   bemVindos?: string;
   bemVindosImage?: string;
+  bemVindosImages?: NovatoData[];
   marketingNote?: string;
 }
